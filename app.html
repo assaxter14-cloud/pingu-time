@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c3657">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pingu-Time</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="img/apple-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Nunito-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/sky.webp"><link rel="preload" as="image" href="img/planet.webp"><link rel="preload" as="image" href="img/logo-start-pixel.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="stage">
+  <div id="splash"><div class="snow"></div><img src="img/peng-happy.webp" alt=""><b>Pingu-Time</b><div class="lbar"><i></i></div><small>Preparando tu aventura…</small></div>
+
+  <!-- Bienvenida -->
+  <section id="welcome" class="screen">
+    <img class="w-sky" src="img/sky.webp" alt=""><div class="grade g-sky"></div>
+    <div class="w-logo"><div class="w-sign"><h1 class="w-title"><img class="w-lockup" src="img/logo-start-pixel.png" alt="Pingu-Time · Organiza tus planes" width="242" height="196"></h1><button id="btnStart" class="hot" aria-label="Empezar"></button></div><div class="w-tag"><span>🌎</span>Tu tiempo, en cualquier lugar del mundo</div></div>
+    <div class="w-world" id="wWorld">
+      <div class="w-orbit" aria-hidden="true"></div>
+      <img class="w-planet" src="img/planet.webp" alt="El mundo de Pinwi: las cuatro estaciones y personas de todo el mundo">
+      <span class="w-buddy" id="wBuddy" aria-hidden="true"></span>
+      <img class="w-peng" src="img/peng-happy.webp" alt="Pinwi">
+      <div class="w-hi" id="wHi" aria-hidden="true">¡Hola!</div>
+    </div>
+  </section>
+
+  <!-- Inicio de sesión / Crear cuenta -->
+  <section id="login" class="screen" hidden>
+    <img decoding="async" class="cover" src="img/cabin.webp" alt="">
+    <form id="lgForm" class="board" autocomplete="on">
+      <img decoding="async" class="board-img" src="img/board-login.webp" alt="">
+      <button type="button" class="ltab t1 on" data-m="login">Iniciar Sesión</button>
+      <button type="button" class="ltab t2" data-m="create">Crear Cuenta</button>
+      <input class="lf f1" name="user" maxlength="30" autocomplete="username" placeholder="Usuario">
+      <input class="lf f2" name="pass" type="password" autocomplete="current-password" placeholder="Contraseña">
+      <input class="lf f3" name="pass2" type="password" autocomplete="new-password" placeholder="Contraseña" hidden>
+      <button class="gold b1" id="lgEnter">ENTRAR</button>
+      <button type="button" class="gold b2" id="lgReg">REGISTRARSE</button>
+    </form>
+    <div class="l-peng pw" data-p="wave"><img decoding="async" src="img/peng-wave.webp" alt="Pinwi"><i class="scarf"></i><span class="accs"></span></div>
+    <div class="social" id="social" hidden><span>o continúa con</span><button type="button" class="gbtn" id="lgGoogle"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Continuar con Google</button></div>
+    <button type="button" class="guest" id="lgGuest">❄ Probar sin cuenta</button>
+    <p class="l-note" id="lgNote"></p>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="screen" hidden>
+    <img decoding="async" class="cover" src="img/mountains.webp" alt=""><div class="stars"></div><div class="grade g-bg"></div><div class="grade g-sun"></div><div class="snow app-snow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand-face"><img src="img/peng-happy.webp" alt=""></span><span class="brand-txt"><span class="brand-name">Pingu<i>-</i><em>Time</em></span><span class="brand-sub" id="brandSub"></span></span></div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="calendario">Calendario</button>
+        <button data-tab="niveles">Niveles</button>
+        <button data-tab="chat">Chat</button>
+        <button data-tab="avisos">Avisos<em class="avb" hidden></em></button>
+      </nav>
+      <div class="s-peng pw" data-p="stand"><img decoding="async" src="img/peng.webp" alt="Pinwi"><i class="scarf"></i><span class="accs"></span></div>
+      <div class="speech" id="speech">¡Hola! Soy Pinwi.</div>
+      <form class="quick" id="quick"><input placeholder="Escribir a Pinwi..." aria-label="Escribir a Pinwi"><button type="button" class="mic" title="Hablar" aria-label="Hablar"><img decoding="async" src="img/mic.webp" alt=""></button></form>
+      <div class="s-bottom" id="sideBottom"></div>
+    </aside>
+    <nav class="bnav" id="bnav" aria-label="Secciones">
+      <button data-tab="niveles"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 1h1v4H5zM6 1h3v2H6zM5 5h2v1H5zM4 6h4v1H4zM3 7h6v1H3zM2 8h8v1H2zM1 9h10v2H1z"/></svg><span>Niveles</span></button>
+      <button data-tab="calendario"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M1 2h10v9H1zM2 5h8v5H2zM3 6h2v1H3zM7 6h2v1H7zM3 8h2v1H3zM3 1h1v1H3zM8 1h1v1H8z"/></svg><span>Agenda</span></button>
+      <button data-tab="chat" class="pin"><span class="face"><img decoding="async" src="img/peng-happy.webp" alt=""></span><span class="accs pin-accs"></span><span>Pinwi</span></button>
+      <button data-tab="avisos"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 1h2v1H5zM3 2h6v1H3zM2 3h8v5H2zM1 8h10v1H1zM5 9h2v2H5z"/></svg><span>Avisos</span><em class="avb" hidden></em></button>
+      <button data-tab="perfil"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4 1h4v1H4zM3 2h6v3H3zM4 5h4v1H4zM2 7h8v1H2zM1 8h10v3H1z"/></svg><span>Perfil</span></button>
+    </nav>
+    <main id="view"></main>
+    <div class="hud"><span class="chip-xp" id="hudXp">⭐ 0 XP</span><button class="hbtn" id="sndBtn" title="Sonido">🔊</button><button class="hbtn" id="profBtn" title="Perfil">👤</button></div>
+    <button id="fab" aria-label="Abrir chat con Pinwi"><img decoding="async" src="img/peng-happy.webp" alt=""><i></i></button>
+    <div id="sheet" class="sheet"><button class="sheet-x" id="sheetX" aria-label="Cerrar">✕</button><div id="sheetChat"></div></div>
+  </section>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast"></div>
+</div>
+<script src="js/pixicons.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app/base.js"></script>
+<script src="js/app/render.js"></script>
+<script src="js/app/niveles.js"></script>
+<script src="js/app/feriados.js"></script>
+<script src="js/app/calendario.js"></script>
+<script src="js/app/chat.js"></script>
+<script src="js/app/avisos-perfil.js"></script>
+<script src="js/app/cuentas.js"></script>
+<script src="js/app/juego.js"></script>
+<script src="js/app/temas.js"></script>
+<script src="js/app/inicio.js"></script>
+</body>
+</html>
